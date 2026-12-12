@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noxxus — Base de candidatos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <div class="h-left">
+    <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" hidden>
+    <button class="btn primary" id="btnImport" type="button">
+      <svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M4 17v3h16v-3"/></svg><span>Importar planilha</span>
+    </button>
+    <span class="loaded" id="loadedTag" hidden></span>
+  </div>
+  <img class="logo" src="logo_noxxus.png" alt="Noxxus">
+  <div class="h-right">
+    <button class="btn" id="btnRefresh" type="button" disabled title="Atualizar planilha">
+      <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg><span>Atualizar</span>
+    </button>
+    <button class="btn" id="btnRemove" type="button" disabled title="Remover planilha">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Remover</span>
+    </button>
+  </div>
+</header>
+
+<main class="work">
+  <div id="banner" class="banner" role="status" hidden></div>
+
+  <section id="empty" class="state">
+    <h2>Nenhuma planilha carregada</h2>
+    <p>Importe um arquivo XLSX, XLS ou CSV para consultar os candidatos. Cada linha vira um candidato e cada coluna, uma pergunta.</p>
+  </section>
+
+  <section id="app" hidden>
+    <div class="searchbar"><input type="search" id="search" placeholder="Pesquisar por nome ou resposta" autocomplete="off"></div>
+
+    <div class="filters">
+      <div id="chips" class="chips"></div>
+      <button class="btn" id="btnFilters" type="button" aria-haspopup="dialog" aria-label="Abrir filtros">
+        <svg viewBox="0 0 24 24"><path d="M4 6h7M17 6h3M4 12h3M13 12h7M4 18h9M19 18h1"/><circle cx="14" cy="6" r="3"/><circle cx="10" cy="12" r="3"/><circle cx="16" cy="18" r="3"/></svg><span>Filtros</span><span class="badge" id="fCount" hidden></span>
+      </button>
+      <label class="namecol">Coluna do nome <select id="nameCol"></select></label>
+    </div>
+
+    <div id="list" class="list"></div>
+    <div id="none" class="state" hidden><h2>Nenhum candidato encontrado</h2><p>Ajuste a pesquisa ou remova algum filtro.</p></div>
+
+    <div class="pager">
+      <div class="pg-nav">
+        <button class="btn" id="prev" type="button">Anterior</button>
+        <span id="pageNum"></span>
+        <button class="btn" id="next" type="button">Próxima</button>
+      </div>
+      <span id="info"></span>
+      <label>Por página
+        <select id="size"><option>10</option><option selected>20</option><option>50</option><option>100</option></select>
+      </label>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">© 2026 — Todos os direitos reservados.</footer>
+
+<div id="loading" class="loading" hidden><div class="spin"></div><span>Lendo planilha…</span></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<dialog id="confirm">
+  <form method="dialog">
+    <p>Remover a planilha e apagar os dados guardados neste navegador?</p>
+    <menu><button class="btn" value="cancel">Cancelar</button><button class="btn primary" value="ok">Remover</button></menu>
+  </form>
+</dialog>
+
+<dialog id="filterDlg" class="fpanel" aria-label="Filtros">
+  <div class="fp-head"><h2>Filtros</h2><button id="fpClose" type="button" aria-label="Fechar filtros">×</button></div>
+  <div class="fp-body">
+    <nav id="fpCols" class="fp-cols" aria-label="Perguntas"></nav>
+    <section class="fp-main">
+      <h3 id="fpTitle"></h3>
+      <input type="search" id="fpSearch" placeholder="Buscar opção" autocomplete="off" aria-label="Buscar opção">
+      <div id="fpOpts" class="fp-opts"></div>
+    </section>
+  </div>
+  <div class="fp-foot">
+    <button class="btn" id="fpClear" type="button">Limpar filtros</button>
+    <button class="btn primary" id="fpApply" type="button">Ver resultados</button>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>window.XLSX||document.write('<script src="assets/xlsx.full.min.js"><\/script>')</script>
+<script src="spreadsheet.js"></script>
+<script src="normalizer.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
